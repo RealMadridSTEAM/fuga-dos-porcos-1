@@ -235,7 +235,6 @@ let mySprite2 = sprites.create(img`
     . . . . . f 7 6 f . . . . . . 
     . . . . . . f f . . . . . . . 
     `, SpriteKind.Food)
-music.play(music.createSoundEffect(WaveShape.Sine, 5000, 0, 255, 0, 500, SoundExpressionEffect.None, InterpolationCurve.Linear), music.PlaybackMode.UntilDone)
 game.onUpdate(function () {
     for (let value of sprites.allOfKind(SpriteKind.EnemyWalled)) {
         if (value.isHittingTile(CollisionDirection.Left)) {
