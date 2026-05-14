@@ -1,3 +1,10 @@
+namespace SpriteKind {
+    export const EnemyWalled = SpriteKind.create()
+}
+sprites.onOverlap(SpriteKind.Player, SpriteKind.EnemyWalled, function (sprite, otherSprite) {
+    music.play(music.melodyPlayable(music.powerDown), music.PlaybackMode.UntilDone)
+    info.changeLifeBy(-1)
+})
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
     music.play(music.melodyPlayable(music.powerDown), music.PlaybackMode.UntilDone)
     info.changeLifeBy(1)
@@ -24,11 +31,7 @@ scene.onOverlapTile(SpriteKind.Player, assets.tile`transparency16`, function (sp
         ..fff333333333f.....
         ....f3f3fff3f3f.....
         ....fbfbf.fbfbf.....
-        `, SpriteKind.Enemy)
-})
-sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
-    music.play(music.melodyPlayable(music.powerDown), music.PlaybackMode.UntilDone)
-    info.changeLifeBy(-1)
+        `, SpriteKind.EnemyWalled)
 })
 let mySprite: Sprite = null
 let mySprite4: Sprite = null
