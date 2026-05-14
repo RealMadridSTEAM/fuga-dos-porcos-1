@@ -4,6 +4,7 @@ namespace SpriteKind {
 sprites.onOverlap(SpriteKind.Player, SpriteKind.EnemyWalled, function (sprite, otherSprite) {
     music.play(music.melodyPlayable(music.powerDown), music.PlaybackMode.UntilDone)
     info.changeLifeBy(-1)
+    music.play(music.createSoundEffect(WaveShape.Sine, 5000, 0, 255, 0, 500, SoundExpressionEffect.None, InterpolationCurve.Linear), music.PlaybackMode.UntilDone)
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
     music.play(music.melodyPlayable(music.powerDown), music.PlaybackMode.UntilDone)
